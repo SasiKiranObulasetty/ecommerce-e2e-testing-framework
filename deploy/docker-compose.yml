@@ -1,0 +1,21 @@
+services:
+  novacart-store:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      ECOMMERCE_DB_PATH: /app/data/store.db
+      ECOMMERCE_SECRET_KEY: ${ECOMMERCE_SECRET_KEY:-change-me-in-production}
+      ECOMMERCE_TOKEN_TTL_SECONDS: ${ECOMMERCE_TOKEN_TTL_SECONDS:-86400}
+    volumes:
+      - novacart_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  novacart_data:

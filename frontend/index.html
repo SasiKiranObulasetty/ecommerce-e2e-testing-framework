@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCart — E-Commerce Store & QA Target</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-logo">🛒</span>
+        <div>
+          <h1>NovaCart</h1>
+          <span class="brand-sub">E2E Testing Target Store</span>
+        </div>
+      </div>
+
+      <form id="searchForm" class="search-bar">
+        <input id="searchInput" type="search" placeholder="Search headphones, keyboard, USB-C, SKU..." aria-label="Search products" />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <nav class="nav-actions">
+        <button id="ordersBtn" class="btn btn-ghost" type="button">Orders</button>
+        <button id="cartToggleBtn" class="btn btn-secondary" type="button">
+          Cart (<span id="cartBadge">0</span>)
+        </button>
+        <button id="authOpenBtn" class="btn btn-primary" type="button">Sign In</button>
+        <div id="userChip" class="user-chip hidden">
+          <span id="userNameDisplay"></span>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="catalog-section">
+      <div class="filters-card">
+        <div id="categoryPills" class="category-pills"></div>
+        <div class="filter-controls">
+          <label class="field-inline">
+            Min $
+            <input id="minPriceInput" type="number" min="0" step="1" placeholder="0" />
+          </label>
+          <label class="field-inline">
+            Max $
+            <input id="maxPriceInput" type="number" min="0" step="1" placeholder="500" />
+          </label>
+          <label class="checkbox-inline">
+            <input id="inStockOnly" type="checkbox" />
+            In Stock Only
+          </label>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="id_asc">Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="name_asc">Name: A to Z</option>
+          </select>
+          <button id="resetFiltersBtn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="catalog-meta">
+        <span id="resultsCount">Loading catalog...</span>
+        <span id="healthStatus" class="health-pill">API: checking...</span>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <aside id="cartPanel" class="cart-panel">
+      <div class="panel-header">
+        <h2>Shopping Cart</h2>
+        <button id="clearCartBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+      </div>
+
+      <div id="cartAuthNotice" class="notice">
+        Sign in or create an account to save items, apply coupons, and checkout.
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <form id="couponForm" class="coupon-box">
+        <input id="couponInput" type="text" placeholder="Coupon (SAVE10, FLAT20, VIP25)" aria-label="Coupon code" />
+        <button class="btn btn-secondary btn-sm" type="submit">Apply</button>
+        <button id="removeCouponBtn" class="btn btn-ghost btn-sm hidden" type="button">Remove</button>
+      </form>
+      <div id="activeCouponBadge" class="coupon-active hidden"></div>
+
+      <div class="totals-box">
+        <div class="total-row"><span>Subtotal</span><span id="subtotalVal">$0.00</span></div>
+        <div class="total-row discount"><span>Discount</span><span id="discountVal">-$0.00</span></div>
+        <div class="total-row"><span>Shipping (free $75+)</span><span id="shippingVal">$0.00</span></div>
+        <div class="total-row"><span>Estimated Tax (8%)</span><span id="taxVal">$0.00</span></div>
+        <div class="total-row grand"><span>Total</span><span id="totalVal">$0.00</span></div>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <h3>Checkout Details</h3>
+        <input id="shipName" type="text" placeholder="Recipient Full Name" required minlength="2" />
+        <input id="shipAddress" type="text" placeholder="Shipping Address (Street, City, ZIP)" required minlength="5" />
+        <input id="payLast4" type="text" placeholder="Card Last 4 Digits (e.g. 4242)" pattern="\d{4}" maxlength="4" required />
+        <button id="checkoutBtn" class="btn btn-primary btn-block" type="submit">Place Order</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Customer Account</h2>
+        <button id="authCloseBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab-btn active" type="button">Login</button>
+        <button id="tabRegister" class="tab-btn" type="button">Register</button>
+      </div>
+
+      <form id="loginForm" class="stack-form">
+        <input id="loginEmail" type="email" placeholder="Email address" required />
+        <input id="loginPassword" type="password" placeholder="Password" required />
+        <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="stack-form hidden">
+        <input id="regName" type="text" placeholder="Full Name" required minlength="2" />
+        <input id="regEmail" type="email" placeholder="Email address" required />
+        <input id="regPassword" type="password" placeholder="Password (min 6 chars)" required minlength="6" />
+        <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div id="ordersModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 id="ordersModalTitle">Order History</h2>
+        <button id="ordersCloseBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

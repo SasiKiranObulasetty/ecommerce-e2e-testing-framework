@@ -1,0 +1,164 @@
+{
+  "products": [
+    {
+      "sku": "ELEC-101",
+      "name": "Wireless Noise-Canceling Headphones",
+      "category": "Electronics",
+      "description": "Over-ear Bluetooth 5.3 headphones with active noise cancellation and 35-hour battery life.",
+      "price": 149.99,
+      "stock": 15,
+      "image_emoji": "🎧"
+    },
+    {
+      "sku": "ELEC-102",
+      "name": "Mechanical Tactile Keyboard",
+      "category": "Electronics",
+      "description": "Compact 75% hot-swappable mechanical keyboard with PBT keycaps and USB-C braided cable.",
+      "price": 89.50,
+      "stock": 20,
+      "image_emoji": "⌨️"
+    },
+    {
+      "sku": "ELEC-103",
+      "name": "4K USB-C Docking Station",
+      "category": "Electronics",
+      "description": "8-in-1 aluminum hub with dual 4K HDMI, 100W PD pass-through, and Gigabit Ethernet.",
+      "price": 64.00,
+      "stock": 12,
+      "image_emoji": "🔌"
+    },
+    {
+      "sku": "ELEC-104",
+      "name": "Ergonomic Vertical Mouse",
+      "category": "Electronics",
+      "description": "Rechargeable wireless vertical mouse designed to reduce wrist strain during long sessions.",
+      "price": 39.99,
+      "stock": 25,
+      "image_emoji": "🖱️"
+    },
+    {
+      "sku": "HOME-201",
+      "name": "Smart LED Desk Lamp",
+      "category": "Home & Office",
+      "description": "Stepless dimming aluminum desk lamp with warm-to-cool color temperature presets.",
+      "price": 45.00,
+      "stock": 18,
+      "image_emoji": "💡"
+    },
+    {
+      "sku": "HOME-202",
+      "name": "Insulated Stainless Tumbler",
+      "category": "Home & Office",
+      "description": "Double-wall vacuum insulated 24oz tumbler keeping drinks cold for 24 hours or hot for 12.",
+      "price": 24.95,
+      "stock": 30,
+      "image_emoji": "🥤"
+    },
+    {
+      "sku": "HOME-203",
+      "name": "Bamboo Monitor Riser Stand",
+      "category": "Home & Office",
+      "description": "Minimalist solid bamboo desk shelf with integrated phone slot and cable routing.",
+      "price": 54.00,
+      "stock": 8,
+      "image_emoji": "🪵"
+    },
+    {
+      "sku": "HOME-204",
+      "name": "Ceramic Pour-Over Coffee Dripper",
+      "category": "Home & Office",
+      "description": "Hand-glazed ceramic coffee dripper with spiral ribs for even extraction.",
+      "price": 32.00,
+      "stock": 0,
+      "image_emoji": "☕"
+    },
+    {
+      "sku": "ACCS-301",
+      "name": "Commuter Tech Backpack",
+      "category": "Accessories",
+      "description": "Water-resistant 22L backpack with padded 16-inch laptop sleeve and hidden passport pocket.",
+      "price": 79.00,
+      "stock": 10,
+      "image_emoji": "🎒"
+    },
+    {
+      "sku": "ACCS-302",
+      "name": "Braided USB-C Fast Charge Cable 2-Pack",
+      "category": "Accessories",
+      "description": "2-meter 100W USB-C to USB-C nylon braided cables with reinforced strain relief.",
+      "price": 18.50,
+      "stock": 40,
+      "image_emoji": "🔗"
+    },
+    {
+      "sku": "ACCS-303",
+      "name": "Aluminum Foldable Laptop Stand",
+      "category": "Accessories",
+      "description": "Portable 6-angle adjustable laptop riser with non-slip silicone pads.",
+      "price": 29.99,
+      "stock": 14,
+      "image_emoji": "💻"
+    },
+    {
+      "sku": "APRL-401",
+      "name": "Heavyweight Organic Cotton Hoodie",
+      "category": "Apparel",
+      "description": "420gsm French terry pullover hoodie in charcoal slate with reinforced seams.",
+      "price": 68.00,
+      "stock": 5,
+      "image_emoji": "🧥"
+    }
+  ],
+  "coupons": [
+    {
+      "code": "SAVE10",
+      "discount_type": "percent",
+      "discount_value": 10.0,
+      "min_subtotal": 50.0,
+      "max_discount": 50.0,
+      "active": 1,
+      "expires_at": "2099-12-31T23:59:59Z",
+      "usage_limit": 1000
+    },
+    {
+      "code": "FLAT20",
+      "discount_type": "fixed",
+      "discount_value": 20.0,
+      "min_subtotal": 100.0,
+      "max_discount": null,
+      "active": 1,
+      "expires_at": "2099-12-31T23:59:59Z",
+      "usage_limit": 1000
+    },
+    {
+      "code": "VIP25",
+      "discount_type": "percent",
+      "discount_value": 25.0,
+      "min_subtotal": 150.0,
+      "max_discount": 75.0,
+      "active": 1,
+      "expires_at": "2099-12-31T23:59:59Z",
+      "usage_limit": 500
+    },
+    {
+      "code": "EXPIRED50",
+      "discount_type": "percent",
+      "discount_value": 50.0,
+      "min_subtotal": 10.0,
+      "max_discount": null,
+      "active": 1,
+      "expires_at": "2020-01-01T00:00:00Z",
+      "usage_limit": 100
+    },
+    {
+      "code": "INACTIVE15",
+      "discount_type": "percent",
+      "discount_value": 15.0,
+      "min_subtotal": 10.0,
+      "max_discount": null,
+      "active": 0,
+      "expires_at": "2099-12-31T23:59:59Z",
+      "usage_limit": 100
+    }
+  ]
+}
